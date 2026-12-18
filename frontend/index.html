@@ -1,0 +1,398 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Women Safety App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="screen">
+
+        <header class="top-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-shield-heart"></i>
+                </div>
+                <div>
+                    <h2>SafeHer</h2>
+                    <span>Your Personal Safety Companion</span>
+                </div>
+            </div>
+
+            <div class="profile-icon">
+                <i class="fas fa-user"></i>
+            </div>
+        </header>
+
+        <div class="welcome-section">
+            <p class="welcome-label">WELCOME TO SAFEHER</p>
+            <h1>Your Safety,<br><span>Our Priority.</span></h1>
+            <p class="welcome-text">
+                Stay confident. Stay protected. Help is always within reach.
+            </p>
+        </div>
+
+        <!-- SOS SECTION -->
+        <div class="sos-card">
+
+            <div class="sos-decoration"></div>
+
+            <div class="sos-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+
+            <h2>Need Emergency Help?</h2>
+            <p>Press the button below to prepare your emergency alert.</p>
+
+            <button class="sos-button" onclick="sendSOS()">
+                <i class="fas fa-bell"></i>
+                SOS EMERGENCY
+            </button>
+
+            <button id="cancel-sos"
+                    class="cancel-button"
+                    onclick="cancelSOS()"
+                    style="display:none;">
+                CANCEL EMERGENCY
+            </button>
+
+            <p id="countdown" class="countdown"></p>
+
+            <p class="sos-note">
+                <i class="fas fa-lock"></i>
+                Your safety matters. Use SOS when you need help.
+            </p>
+
+        </div>
+
+        <!-- VOICE ALERT -->
+        <button class="voice-button" onclick="playEmergencyVoice()">
+            <i class="fas fa-volume-high"></i>
+            Play Emergency Voice Alert
+        </button>
+
+        <!-- QUICK ACCESS -->
+        <div class="section-heading">
+            <div>
+                <p class="section-label">YOUR SAFETY TOOLS</p>
+                <h2>Quick Access</h2>
+            </div>
+            <i class="fas fa-grip"></i>
+        </div>
+
+        <div class="feature-grid">
+
+            <button class="feature-card contacts-card"
+                    onclick="showScreen('contacts-screen'); loadContacts();">
+                <div class="feature-icon">
+                    <i class="fas fa-address-book"></i>
+                </div>
+                <h3>Emergency Contacts</h3>
+                <p>Your trusted people</p>
+                <i class="fas fa-arrow-up-right-from-square card-arrow"></i>
+            </button>
+
+            <button class="feature-card location-card"
+                    onclick="showScreen('location-screen')">
+                <div class="feature-icon">
+                    <i class="fas fa-location-dot"></i>
+                </div>
+                <h3>My Location</h3>
+                <p>View and share location</p>
+                <i class="fas fa-arrow-up-right-from-square card-arrow"></i>
+            </button>
+
+            <button class="feature-card tips-card"
+                    onclick="showScreen('tips-screen')">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Safety Tips</h3>
+                <p>Stay aware and prepared</p>
+                <i class="fas fa-arrow-up-right-from-square card-arrow"></i>
+            </button>
+
+            <button class="feature-card settings-card"
+                    onclick="showScreen('settings-screen')">
+                <div class="feature-icon">
+                    <i class="fas fa-gear"></i>
+                </div>
+                <h3>Settings</h3>
+                <p>App information</p>
+                <i class="fas fa-arrow-up-right-from-square card-arrow"></i>
+            </button>
+
+        </div>
+
+        <!-- EMERGENCY HELPLINES -->
+        <div class="helpline-section">
+            <div class="helpline-heading">
+                <div>
+                    <p class="section-label">ALWAYS AVAILABLE</p>
+                    <h2>Emergency Helplines</h2>
+                </div>
+                <i class="fas fa-phone-volume"></i>
+            </div>
+
+            <div class="helpline-item">
+                <div>
+                    <strong>Women Helpline</strong>
+                    <p>Support for women in need</p>
+                </div>
+                <a href="tel:181">181 <i class="fas fa-phone"></i></a>
+            </div>
+
+            <div class="helpline-item">
+                <div>
+                    <strong>Emergency Response</strong>
+                    <p>Emergency assistance</p>
+                </div>
+                <a href="tel:112">112 <i class="fas fa-phone"></i></a>
+            </div>
+
+            <div class="helpline-item">
+                <div>
+                    <strong>Ambulance</strong>
+                    <p>Medical emergency assistance</p>
+                </div>
+                <a href="tel:108">108 <i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+
+        <p id="status" class="status-message"></p>
+
+        <footer class="app-footer">
+            <i class="fas fa-heart"></i>
+            Designed for safety, strength and confidence.
+        </footer>
+
+    </section>
+
+
+    <!-- EMERGENCY CONTACTS SCREEN -->
+    <section id="contacts-screen" class="screen" style="display:none;">
+
+        <button class="back-button" onclick="showScreen('home-screen')">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <div class="page-heading">
+            <div class="page-icon">
+                <i class="fas fa-address-book"></i>
+            </div>
+            <p class="section-label">YOUR TRUSTED PEOPLE</p>
+            <h1>Emergency Contacts</h1>
+            <p>Keep your important contacts ready whenever you need help.</p>
+        </div>
+
+        <div class="content-card">
+            <h3><i class="fas fa-user-plus"></i> Add New Contact</h3>
+
+            <form id="contact-form">
+                <input type="text"
+                       id="contact-name"
+                       placeholder="Enter contact name"
+                       required>
+
+                <input type="tel"
+                       id="contact-phone"
+                       placeholder="Enter 10-digit phone number"
+                       maxlength="10"
+                       pattern="[0-9]{10}"
+                       required>
+
+                <button type="submit" class="primary-button">
+                    <i class="fas fa-plus"></i> Add Contact
+                </button>
+            </form>
+        </div>
+
+        <div class="content-card">
+            <h3><i class="fas fa-users"></i> Saved Contacts</h3>
+            <div id="contact-list"></div>
+            <p id="contact-status" class="status-message"></p>
+        </div>
+
+    </section>
+
+
+    <!-- LOCATION SCREEN -->
+    <section id="location-screen" class="screen" style="display:none;">
+
+        <button class="back-button" onclick="showScreen('home-screen')">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <div class="page-heading">
+            <div class="page-icon">
+                <i class="fas fa-location-dot"></i>
+            </div>
+            <p class="section-label">STAY CONNECTED</p>
+            <h1>My Location</h1>
+            <p>View your approximate location and share it with trusted people.</p>
+        </div>
+
+        <div class="content-card location-content">
+            <div class="map-icon">
+                <i class="fas fa-map-location-dot"></i>
+            </div>
+
+            <h3>Location Services</h3>
+            <p>Retrieve your approximate location and view it on Google Maps.</p>
+
+            <button class="primary-button" onclick="getMyLocation()">
+                <i class="fas fa-location-crosshairs"></i>
+                Get My Location
+            </button>
+
+            <button class="secondary-button" onclick="shareLocation()">
+                <i class="fab fa-whatsapp"></i>
+                Share Location on WhatsApp
+            </button>
+
+            <div id="location-result"></div>
+        </div>
+
+    </section>
+
+
+    <!-- SAFETY TIPS SCREEN -->
+    <section id="tips-screen" class="screen" style="display:none;">
+
+        <button class="back-button" onclick="showScreen('home-screen')">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <div class="page-heading">
+            <div class="page-icon">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <p class="section-label">KNOWLEDGE IS POWER</p>
+            <h1>Safety Tips</h1>
+            <p>Simple habits that can help you stay safer every day.</p>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon"><i class="fas fa-eye"></i></div>
+            <div>
+                <h3>Stay Alert</h3>
+                <p>Be aware of your surroundings, especially when travelling alone.</p>
+            </div>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+                <h3>Share Your Location</h3>
+                <p>Share your journey and location with trusted family members.</p>
+            </div>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon"><i class="fas fa-phone"></i></div>
+            <div>
+                <h3>Keep Contacts Ready</h3>
+                <p>Save important emergency contacts for quick access.</p>
+            </div>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon"><i class="fas fa-road"></i></div>
+            <div>
+                <h3>Choose Safer Routes</h3>
+                <p>Prefer well-lit and populated routes whenever possible.</p>
+            </div>
+        </div>
+
+        <div class="tip-card">
+            <div class="tip-icon"><i class="fas fa-shield-heart"></i></div>
+            <div>
+                <h3>Know Your Emergency Options</h3>
+                <p>Know how to access emergency services and trusted support.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- SETTINGS SCREEN -->
+    <section id="settings-screen" class="screen" style="display:none;">
+
+        <button class="back-button" onclick="showScreen('home-screen')">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <div class="page-heading">
+            <div class="page-icon">
+                <i class="fas fa-gear"></i>
+            </div>
+            <p class="section-label">PERSONALIZE YOUR EXPERIENCE</p>
+            <h1>Settings</h1>
+            <p>Information about your safety companion.</p>
+        </div>
+
+        <div class="content-card">
+            <h3><i class="fas fa-heart"></i> About SafeHer</h3>
+            <p>
+                SafeHer is a women safety application designed to provide
+                access to emergency contacts, location sharing, safety
+                information and emergency alert preparation.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3><i class="fas fa-user-shield"></i> Privacy</h3>
+            <p>
+                Emergency contacts are stored in the project's data file.
+                Keep your device secure and do not share private contact data.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3><i class="fas fa-phone-volume"></i> Emergency Support</h3>
+            <p>Keep your emergency contacts and helpline information updated.</p>
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+        <button onclick="showScreen('home-screen')">
+            <i class="fas fa-house"></i>
+            <span>Home</span>
+        </button>
+
+        <button onclick="showScreen('contacts-screen'); loadContacts();">
+            <i class="fas fa-users"></i>
+            <span>Contacts</span>
+        </button>
+
+        <button onclick="showScreen('location-screen')">
+            <i class="fas fa-location-dot"></i>
+            <span>Location</span>
+        </button>
+
+        <button onclick="showScreen('settings-screen')">
+            <i class="fas fa-gear"></i>
+            <span>Settings</span>
+        </button>
+    </nav>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
