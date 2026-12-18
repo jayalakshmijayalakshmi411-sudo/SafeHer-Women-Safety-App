@@ -40,6 +40,7 @@ function cancelSOS() {
     document.getElementById("cancel-sos").style.display = "none";
 }
 
+
 async function prepareSOS() {
     const status = document.getElementById("status");
 
@@ -57,18 +58,14 @@ async function prepareSOS() {
         let locationText = "Location unavailable.";
 
         try {
-            const locationResponse = await fetch("/location");
-            const locationData = await locationResponse.json();
-
-            if (locationResponse.ok) {
-                locationText = locationData.map_link;
-            }
+            const locationData = await getPhoneLocation();
+            locationText = locationData.map_link;
         } catch (error) {
-            console.log("Location unavailable");
+            console.log("GPS location unavailable:", error);
         }
 
         const message =
-            "EMERGENCY! I need help. Please contact me immediately. My approximate location: "
+            "EMERGENCY! I need help. Please contact me immediately. My location: "
             + locationText;
 
         status.innerHTML = "";
@@ -108,6 +105,40 @@ async function prepareSOS() {
     }
 }
 
+
+// Get actual device GPS location
+function getPhoneLocation() {
+    return new Promise(function(resolve, reject) {
+
+        if (!navigator.geolocation) {
+            reject(new Error("GPS is not supported by this browser."));
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                resolve({
+                    latitude: latitude,
+                    longitude: longitude,
+                    map_link:
+                        "https://www.google.com/maps?q=" +
+                        latitude + "," + longitude
+                });
+            },
+            function(error) {
+                reject(error);
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+        );
+    });
+}
 
 
 // Switch between screens
@@ -247,21 +278,14 @@ async function deleteContact(index) {
     }
 }
 
-async function getMyLocation() {
 
+async function getMyLocation() {
     const result = document.getElementById("location-result");
 
-    result.innerText = "Fetching location...";
+    result.innerText = "Getting your phone GPS location...";
 
     try {
-
-        const response = await fetch("/location");
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message);
-        }
+        const data = await getPhoneLocation();
 
         result.innerHTML = `
             <p><b>Latitude:</b> ${data.latitude}</p>
@@ -274,46 +298,43 @@ async function getMyLocation() {
         `;
 
     } catch (error) {
+        result.innerText =
+            "Unable to get location. Please enable GPS and allow location permission.";
 
-        result.innerText = "Unable to get location.";
-
-        console.error(error);
+        console.error("GPS error:", error);
     }
 }
 
-async function shareLocation() {
 
+
+async function shareLocation() {
     const result = document.getElementById("location-result");
 
-    result.innerText = "Preparing location to share...";
+    result.innerText = "Preparing GPS location to share...";
 
     try {
-
-        const response = await fetch("/location");
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message);
-        }
+        const data = await getPhoneLocation();
 
         const message =
-            "I am sharing my approximate location with you: "
-            + data.map_link;
+            "I am sharing my current location with you: " +
+            data.map_link;
 
         const whatsappURL =
             "https://wa.me/?text=" + encodeURIComponent(message);
 
         window.open(whatsappURL, "_blank");
 
-        result.innerText = "WhatsApp opened. Choose a contact to share your location.";
+        result.innerText =
+            "WhatsApp opened. Choose a contact to share your location.";
 
     } catch (error) {
+        result.innerText =
+            "Unable to share location. Please enable GPS permission.";
 
-        result.innerText = "Unable to share location.";
-
-        console.error(error);
+        console.error("GPS error:", error);
     }
 }
+
 function playEmergencyVoice() {
 
     const message = new SpeechSynthesisUtterance(
